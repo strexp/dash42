@@ -1,0 +1,8 @@
+node_modules
+.nuxt
+.output
+.npm-cache
+.npm-logs
+.tmp
+package-lock.json
+data/dashboard.json

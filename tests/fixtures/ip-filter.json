@@ -1,0 +1,52 @@
+{
+  "title": "IP Filter Fixture",
+  "description": "Fixture used to verify server-side visitor filtering.",
+  "footer": "Fixture footer",
+  "sections": [
+    {
+      "title": "Public Group",
+      "items": [
+        {
+          "title": "Public Service",
+          "url": "https://example.com/public"
+        }
+      ]
+    },
+    {
+      "title": "Local Group",
+      "ipFilter": {
+        "allow": ["127.0.0.0/8"]
+      },
+      "items": [
+        {
+          "title": "Local Service",
+          "url": "https://example.com/local"
+        }
+      ]
+    },
+    {
+      "title": "Restricted Group",
+      "ipFilter": {
+        "allow": ["203.0.113.0/24"]
+      },
+      "items": [
+        {
+          "title": "Restricted Service",
+          "url": "https://example.com/restricted"
+        }
+      ]
+    },
+    {
+      "title": "Denied Group",
+      "ipFilter": {
+        "deny": ["127.0.0.1", "203.0.113.7"]
+      },
+      "items": [
+        {
+          "title": "Denied Service",
+          "url": "https://example.com/denied"
+        }
+      ]
+    }
+  ]
+}

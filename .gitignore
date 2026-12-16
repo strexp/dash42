@@ -1,0 +1,28 @@
+# Nuxt build output
+.nuxt
+.output
+.data
+dist
+
+# Dependencies
+node_modules
+
+# Local tooling
+.npm-cache
+.npm-logs
+.tmp
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs and editor files
+*.log
+.DS_Store
+.idea
+.vscode
+
+# Runtime dashboard configuration
+# Content is intentionally loaded at runtime instead of being bundled.
+data/dashboard.json
