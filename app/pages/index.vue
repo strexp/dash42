@@ -260,32 +260,36 @@ function retry(): void {
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-[1180px] px-[18px] pb-9 pt-7 sm:px-7 sm:pb-11 sm:pt-10">
+  <div
+    class="mx-auto w-full max-w-[1400px] px-4 pb-8 pt-5 sm:px-7 sm:pb-9 sm:pt-6 2xl:max-w-[1720px]"
+  >
     <DashboardSkeleton v-if="loading" />
 
     <section
       v-else-if="loadError !== null"
-      class="mx-auto mt-[12vh] flex max-w-[680px] flex-col items-start rounded-[28px] border border-border bg-surface p-[clamp(28px,5vw,44px)] shadow-strong"
+      class="mx-auto mt-[10vh] flex max-w-[640px] flex-col items-start rounded-[22px] border border-border bg-surface p-[clamp(22px,4vw,34px)] shadow-strong"
       role="alert"
     >
       <span
-        class="mb-[22px] inline-flex h-14 w-14 items-center justify-center rounded-[18px] bg-accent-soft text-accent"
+        class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-[15px] bg-accent-soft text-accent"
         aria-hidden="true"
       >
-        <Icon name="fa6-solid:triangle-exclamation" class="text-[26px]" aria-hidden="true" />
+        <Icon name="fa6-solid:triangle-exclamation" class="text-[22px]" aria-hidden="true" />
       </span>
       <p class="eyebrow mb-2">Configuration error</p>
-      <h1 class="m-0 text-[clamp(1.7rem,4vw,2.25rem)] font-bold leading-[1.15] tracking-[-0.035em]">
+      <h1
+        class="m-0 text-[clamp(1.5rem,3.4vw,1.95rem)] font-bold leading-[1.15] tracking-[-0.035em]"
+      >
         The dashboard is temporarily unavailable
       </h1>
-      <p class="mb-0 mt-3.5 break-words text-[0.94rem] leading-[1.7] text-text-soft">
+      <p class="mb-0 mt-3 break-words text-[0.88rem] leading-[1.65] text-text-soft">
         {{ loadError }}
       </p>
-      <button type="button" class="btn-primary mt-6" @click="retry">
-        <Icon name="fa6-solid:rotate-right" class="text-[17px]" aria-hidden="true" />
+      <button type="button" class="btn-primary mt-5" @click="retry">
+        <Icon name="fa6-solid:rotate-right" class="text-[15px]" aria-hidden="true" />
         Retry
       </button>
-      <p class="mb-0 mt-[18px] text-[0.8rem] leading-[1.75] text-text-muted">
+      <p class="mb-0 mt-3.5 text-[0.76rem] leading-[1.7] text-text-muted">
         Make sure the JSON configuration is reachable, or check the server environment variables
         <code
           class="break-words rounded-md border border-border bg-surface-subtle px-1.5 py-0.5 font-mono text-[0.74rem]"
@@ -300,32 +304,38 @@ function retry(): void {
     </section>
 
     <template v-else-if="config && dashboard">
-      <header class="flex items-start justify-between gap-3.5 sm:gap-6 sm:pt-2">
-        <div class="flex min-w-0 items-start gap-3 sm:items-center sm:gap-[22px]">
+      <header class="flex items-start justify-between gap-3 sm:gap-5">
+        <div class="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
           <span
-            class="inline-flex h-[52px] w-[52px] flex-none items-center justify-center rounded-[17px] text-accent-contrast [background:linear-gradient(145deg,var(--accent),var(--accent-deep))] sm:h-[76px] sm:w-[76px] sm:rounded-3xl"
+            class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-[14px] text-accent-contrast [background:linear-gradient(145deg,var(--accent),var(--accent-deep))] sm:h-[52px] sm:w-[52px] sm:rounded-[17px]"
           >
-            <Icon v-if="config.icon" :name="config.icon" class="text-[34px]" aria-hidden="true" />
-            <span v-else class="text-[34px] font-bold leading-none" aria-hidden="true">
+            <Icon
+              v-if="config.icon"
+              :name="config.icon"
+              class="text-[24px] sm:text-[28px]"
+              aria-hidden="true"
+            />
+            <span
+              v-else
+              class="text-[24px] font-bold leading-none sm:text-[28px]"
+              aria-hidden="true"
+            >
               {{ siteInitial }}
             </span>
           </span>
           <div class="min-w-0">
             <p class="eyebrow">
-              <span
-                class="hidden h-px w-4 bg-current opacity-70 sm:block sm:w-[22px]"
-                aria-hidden="true"
-              />
+              <span class="hidden h-px w-4 bg-current opacity-70 sm:block" aria-hidden="true" />
               Service directory
             </p>
             <h1
-              class="mb-0 mt-1.5 break-words text-[clamp(1.9rem,8vw,2.6rem)] font-bold leading-[1.02] tracking-[-0.04em] [text-wrap:balance] sm:mt-2 sm:text-[clamp(2.2rem,5vw,3.75rem)] sm:tracking-[-0.05em]"
+              class="mb-0 mt-1 break-words text-[clamp(1.5rem,5vw,1.9rem)] font-bold leading-[1.05] tracking-[-0.04em] [text-wrap:balance] sm:mt-1.5 sm:text-[clamp(1.8rem,3vw,2.35rem)] sm:tracking-[-0.045em]"
             >
               {{ config.title }}
             </h1>
             <p
               v-if="config.description"
-              class="mb-0 mt-2.5 max-w-[62ch] text-[0.93rem] leading-[1.65] text-text-soft [text-wrap:pretty] sm:mt-3.5 sm:text-[clamp(0.95rem,1.4vw,1.06rem)]"
+              class="mb-0 mt-1.5 max-w-[62ch] text-[0.85rem] leading-[1.55] text-text-soft [text-wrap:pretty] sm:mt-2 sm:text-[clamp(0.86rem,1.1vw,0.92rem)]"
             >
               {{ config.description }}
             </p>
@@ -335,17 +345,17 @@ function retry(): void {
           <ThemeToggle />
           <template #fallback>
             <span
-              class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full border border-border bg-surface sm:w-[86px]"
+              class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full border border-border bg-surface sm:w-[74px]"
               aria-hidden="true"
             />
           </template>
         </ClientOnly>
       </header>
 
-      <div class="mt-[26px] flex flex-col gap-3 sm:mt-[34px] sm:flex-row sm:items-center sm:gap-5">
+      <div class="mt-4 flex flex-col gap-2.5 sm:mt-5 sm:flex-row sm:items-center sm:gap-4">
         <SearchField v-model="searchQuery" />
         <p
-          class="m-0 flex-none pl-1 text-[0.8rem] font-medium text-text-muted tabular-nums sm:whitespace-nowrap sm:pl-0"
+          class="m-0 flex-none pl-1 text-[0.75rem] font-medium text-text-muted tabular-nums sm:whitespace-nowrap sm:pl-0"
           role="status"
           aria-live="polite"
         >
@@ -353,15 +363,17 @@ function retry(): void {
         </p>
       </div>
 
-      <main class="mt-7 sm:mt-[38px]" aria-label="Services">
-        <ServiceSection
-          v-for="(section, index) in displaySections"
-          :key="section.id"
-          :section="section"
-          :default-target="config.defaultTarget"
-          :section-index="index"
-          :searching="searching"
-        />
+      <main class="mt-5 sm:mt-6" aria-label="Services">
+        <div v-if="displaySections.length > 0" class="gap-x-7 2xl:columns-2">
+          <ServiceSection
+            v-for="(section, index) in displaySections"
+            :key="section.id"
+            :section="section"
+            :default-target="config.defaultTarget"
+            :section-index="index"
+            :searching="searching"
+          />
+        </div>
 
         <DashboardEmpty
           v-if="displaySections.length === 0"
@@ -371,11 +383,11 @@ function retry(): void {
       </main>
 
       <footer
-        class="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-border pt-[18px] text-[0.8rem] text-text-muted sm:mt-[54px] sm:pt-[22px]"
+        class="mt-8 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t border-border pt-3.5 text-[0.75rem] text-text-muted sm:mt-10 sm:pt-4"
       >
         <p class="m-0">{{ footerText }}</p>
         <p
-          class="m-0 inline-flex cursor-default items-center gap-2 rounded-full border border-border bg-surface-subtle px-3 py-[7px] tabular-nums"
+          class="m-0 inline-flex cursor-default items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-2.5 py-1 tabular-nums"
           :title="visitorTooltip"
         >
           <span
@@ -383,7 +395,7 @@ function retry(): void {
             :class="visitorIp ? 'bg-success' : 'bg-text-faint'"
             aria-hidden="true"
           />
-          <Icon name="fa6-solid:earth-americas" class="text-[14px]" aria-hidden="true" />
+          <Icon name="fa6-solid:earth-americas" class="text-[12px]" aria-hidden="true" />
           <span>{{ visitorIp ? `Visitor IP ${visitorIp}` : 'Visitor IP unavailable' }}</span>
         </p>
       </footer>

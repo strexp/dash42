@@ -60,36 +60,41 @@ async function handleClick(event: MouseEvent): Promise<void> {
     @click="handleClick"
   >
     <span
-      class="icon-tile h-11 w-11 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-1 sm:h-12 sm:w-12"
+      class="icon-tile h-9 w-9 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-1 sm:h-10 sm:w-10"
     >
-      <Icon v-if="item.icon" :name="item.icon" class="text-[26px]" aria-hidden="true" />
-      <span v-else class="text-[26px] font-bold leading-none" aria-hidden="true">
+      <Icon
+        v-if="item.icon"
+        :name="item.icon"
+        class="text-[20px] sm:text-[22px]"
+        aria-hidden="true"
+      />
+      <span v-else class="text-[20px] font-bold leading-none sm:text-[22px]" aria-hidden="true">
         {{ itemInitial }}
       </span>
     </span>
 
-    <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+    <span class="flex min-w-0 flex-1 flex-col gap-px">
       <component
         :is="isClipboard ? 'span' : 'h3'"
-        class="m-0 break-words text-[0.94rem] font-semibold leading-[1.3] tracking-[-0.012em] sm:text-[0.975rem]"
+        class="m-0 break-words text-[0.875rem] font-semibold leading-[1.25] tracking-[-0.012em] sm:text-[0.9rem]"
       >
         {{ item.title }}
       </component>
       <component
         :is="isClipboard ? 'span' : 'p'"
         v-if="item.description"
-        class="m-0 line-clamp-2 break-words text-[0.79rem] leading-[1.45] text-text-muted sm:text-[0.8rem]"
+        class="m-0 line-clamp-2 break-words text-[0.75rem] leading-[1.4] text-text-muted sm:text-[0.765rem]"
       >
         {{ item.description }}
       </component>
     </span>
 
     <span
-      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition duration-200"
+      class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition duration-200"
       :class="actionToneClass"
       aria-hidden="true"
     >
-      <Icon :name="actionIconName" class="text-[16px]" aria-hidden="true" />
+      <Icon :name="actionIconName" class="text-[13px]" aria-hidden="true" />
     </span>
 
     <span class="sr-only" aria-live="polite">{{ liveMessage }}</span>

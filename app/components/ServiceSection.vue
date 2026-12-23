@@ -53,18 +53,21 @@ function toggle(): void {
 </script>
 
 <template>
-  <section class="first:mt-0 mt-[30px] sm:mt-9" :aria-labelledby="headingId">
+  <section
+    class="mb-[18px] min-w-0 break-inside-avoid sm:mb-[22px] last:mb-0"
+    :aria-labelledby="headingId"
+  >
     <div>
       <h2 :id="headingId" class="m-0">
         <button
           type="button"
-          class="group flex w-full cursor-pointer items-center gap-2.5 rounded-xl border-0 bg-transparent p-0 py-1 text-left text-text sm:gap-3"
+          class="group flex w-full cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent p-0 py-0.5 text-left text-text sm:gap-2.5"
           :aria-expanded="!isCollapsed"
           :aria-controls="panelId"
           @click="toggle"
         >
           <span
-            class="w-[22px] flex-none font-mono text-[0.7rem] font-semibold tracking-[0.06em] text-accent sm:w-[26px]"
+            class="w-[20px] flex-none font-mono text-[0.64rem] font-semibold tracking-[0.06em] text-accent sm:w-[24px]"
             aria-hidden="true"
           >
             {{ indexLabel }}
@@ -72,23 +75,29 @@ function toggle(): void {
           <Icon
             v-if="section.icon"
             :name="section.icon"
-            class="text-[20px] text-accent"
+            class="text-[17px] text-accent"
             aria-hidden="true"
           />
           <span
-            class="text-[clamp(1.08rem,1.8vw,1.26rem)] font-semibold leading-[1.25] tracking-[-0.022em] transition-colors duration-200 group-hover:text-accent"
+            class="text-[0.98rem] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent sm:text-[1.06rem]"
           >
             {{ section.title }}
           </span>
           <span
-            class="ml-0.5 inline-flex h-6 min-w-7 items-center justify-center rounded-full border border-border bg-surface-subtle px-2 text-[0.72rem] font-semibold leading-none text-text-muted tabular-nums"
+            class="inline-flex h-5 min-w-6 items-center justify-center rounded-full border border-border bg-surface-subtle px-1.5 text-[0.66rem] font-semibold leading-none text-text-muted tabular-nums"
             :aria-label="`${section.items.length} services`"
           >
             {{ section.items.length }}
           </span>
+          <span
+            v-if="section.description"
+            class="ml-1 hidden min-w-0 flex-1 truncate text-[0.76rem] leading-[1.3] text-text-muted md:block"
+          >
+            {{ section.description }}
+          </span>
           <Icon
             name="fa6-solid:chevron-down"
-            class="ml-auto text-[18px] text-text-faint transition duration-200 group-hover:text-accent"
+            class="ml-auto flex-none text-[14px] text-text-faint transition duration-200 group-hover:text-accent"
             :class="{ '-rotate-90': isCollapsed }"
             aria-hidden="true"
           />
@@ -96,7 +105,7 @@ function toggle(): void {
       </h2>
       <p
         v-if="section.description"
-        class="mb-0 ml-0 mt-1.5 text-[0.84rem] leading-[1.5] text-text-muted sm:ml-[38px]"
+        class="mb-0 ml-[28px] mt-0.5 text-[0.78rem] leading-[1.45] text-text-muted sm:ml-[34px] md:hidden"
       >
         {{ section.description }}
       </p>
@@ -105,7 +114,7 @@ function toggle(): void {
     <div
       v-show="!isCollapsed"
       :id="panelId"
-      class="mt-3.5 grid grid-cols-[repeat(auto-fill,minmax(min(100%,290px),1fr))] gap-3 sm:mt-4 sm:gap-3.5"
+      class="mt-2.5 grid grid-cols-[repeat(auto-fill,minmax(min(100%,220px),1fr))] gap-2 sm:mt-3 sm:gap-2.5"
     >
       <ServiceCard
         v-for="item in section.items"

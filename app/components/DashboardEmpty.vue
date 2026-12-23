@@ -10,24 +10,24 @@ const iconName = computed(() =>
 </script>
 
 <template>
-  <div class="flex flex-col items-center justify-center px-6 pb-16 pt-[72px] text-center">
+  <div class="flex flex-col items-center justify-center px-6 pb-10 pt-10 text-center">
     <span
-      class="mb-5 inline-flex h-[76px] w-[76px] -rotate-3 items-center justify-center rounded-[26px] border border-icon-border text-accent [background:var(--icon-bg)]"
+      class="mb-3.5 inline-flex h-14 w-14 -rotate-3 items-center justify-center rounded-[19px] border border-icon-border text-accent [background:var(--icon-bg)]"
       aria-hidden="true"
     >
-      <Icon :name="iconName" class="text-[30px]" />
+      <Icon :name="iconName" class="text-[23px]" />
     </span>
-    <h2 class="m-0 text-[clamp(1.15rem,2.4vw,1.4rem)] font-semibold tracking-[-0.02em] text-text">
+    <h2 class="m-0 text-[clamp(1.05rem,2.2vw,1.25rem)] font-semibold tracking-[-0.02em] text-text">
       {{ searching ? 'No matching services' : 'No services to show' }}
     </h2>
-    <p class="mb-0 mt-2.5 max-w-[42ch] text-[0.9rem] leading-[1.65] text-text-muted">
+    <p class="mb-0 mt-2 max-w-[42ch] text-[0.84rem] leading-[1.6] text-text-muted">
       {{
         searching
           ? 'Try a different keyword, or clear the search to see all services.'
           : 'Check the sections in the configuration, or the visitor IP rules that apply to this request.'
       }}
     </p>
-    <button v-if="searching" type="button" class="btn-ghost mt-5" @click="emit('clear')">
+    <button v-if="searching" type="button" class="btn-ghost mt-4" @click="emit('clear')">
       Clear search
     </button>
   </div>

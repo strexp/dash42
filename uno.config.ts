@@ -49,15 +49,15 @@ export default defineConfig({
     },
   },
   shortcuts: {
-    btn: 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent px-5 text-sm font-semibold leading-none transition duration-200 disabled:cursor-progress disabled:opacity-60',
+    btn: 'inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent px-4 text-[0.82rem] font-semibold leading-none transition duration-200 disabled:cursor-progress disabled:opacity-60',
     'btn-primary': 'btn bg-accent text-accent-contrast hover:brightness-105',
     'btn-ghost':
       'btn border-border bg-surface text-text-soft hover:border-border-strong hover:bg-surface-hover hover:text-text',
     'icon-tile':
-      'inline-flex shrink-0 items-center justify-center rounded-[15px] border border-icon-border text-accent [background:var(--icon-bg)]',
+      'inline-flex shrink-0 items-center justify-center rounded-[11px] border border-icon-border text-accent [background:var(--icon-bg)]',
     eyebrow:
-      'flex items-center gap-2.5 text-[0.7rem] font-bold uppercase leading-tight tracking-[0.18em] text-accent',
+      'flex items-center gap-2 text-[0.64rem] font-bold uppercase leading-tight tracking-[0.16em] text-accent',
     'service-card':
-      'relative flex min-h-[86px] w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden rounded-[18px] border border-border bg-surface p-3.5 text-left text-text shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-hover hover:shadow-card-hover sm:min-h-[92px] sm:gap-3.5 sm:rounded-[20px] sm:p-4',
+      'relative flex min-h-[62px] w-full min-w-0 cursor-pointer items-center gap-2.5 overflow-hidden rounded-[14px] border border-border bg-surface px-2.5 py-2 text-left text-text shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-hover hover:shadow-card-hover sm:min-h-[64px] sm:gap-3 sm:rounded-[16px] sm:px-3 sm:py-2.5',
   },
 })
