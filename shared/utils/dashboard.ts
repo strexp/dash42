@@ -14,6 +14,7 @@ const THEMES = new Set<ThemePreference>(['light', 'dark', 'system'])
 const DEFAULT_TARGETS = new Set<DefaultLinkTarget>(['newtab', 'sametab'])
 const SAFE_URL_PROTOCOLS = new Set(['http:', 'https:', 'mailto:', 'tel:'])
 const ICON_NAME_PATTERN = /^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/
+const COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
 
 export class DashboardConfigError extends Error {
   readonly path: string
@@ -58,6 +59,15 @@ function readIcon(value: unknown, path: string): string | undefined {
     fail(path, 'must be an Iconify name such as "fa6-solid:torii-gate" or "simple-icons:proxmox"')
   }
   return icon
+}
+
+function readColor(value: unknown, path: string): string | undefined {
+  const color = readOptionalString(value, path)
+  if (color === undefined) return undefined
+  if (!COLOR_PATTERN.test(color)) {
+    fail(path, 'must be a hex color such as "#c23548"')
+  }
+  return color.toLowerCase()
 }
 
 function readTheme(value: unknown): ThemePreference {
@@ -220,6 +230,7 @@ function normalizeSection(
   const id = uniqueId(slugify(requestedId, `section-${index + 1}`), usedIds)
   const description = readOptionalString(raw.description, `${path}.description`)
   const icon = readIcon(raw.icon, `${path}.icon`)
+  const color = readColor(raw.color, `${path}.color`)
 
   let collapsed: boolean | undefined
   if (raw.collapsed !== undefined && raw.collapsed !== null) {
@@ -240,6 +251,7 @@ function normalizeSection(
     title,
     ...(description ? { description } : {}),
     ...(icon ? { icon } : {}),
+    ...(color ? { color } : {}),
     ...(collapsed ? { collapsed: true } : {}),
     items,
     ...(ipFilter ? { ipFilter } : {}),

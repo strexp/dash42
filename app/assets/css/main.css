@@ -108,6 +108,18 @@ body {
   color: var(--accent-contrast);
 }
 
+.service-section-themed {
+  --accent: color-mix(in srgb, var(--section-color) 80%, var(--text));
+  --accent-deep: color-mix(in srgb, var(--section-color) 68%, var(--text));
+  --accent-soft: color-mix(in srgb, var(--section-color) 13%, transparent);
+  --icon-bg: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--section-color) 16%, transparent),
+    color-mix(in srgb, var(--section-color) 8%, transparent)
+  );
+  --icon-border: color-mix(in srgb, var(--section-color) 20%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

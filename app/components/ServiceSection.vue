@@ -55,6 +55,8 @@ function toggle(): void {
 <template>
   <section
     class="mb-[18px] min-w-0 break-inside-avoid sm:mb-[22px] last:mb-0"
+    :class="{ 'service-section-themed': Boolean(section.color) }"
+    :style="section.color ? { '--section-color': section.color } : undefined"
     :aria-labelledby="headingId"
   >
     <div>

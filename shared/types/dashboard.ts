@@ -28,6 +28,7 @@ export interface DashboardSection {
   title: string
   description?: string
   icon?: string
+  color?: string
   collapsed?: boolean
   items: DashboardItem[]
   ipFilter?: IpFilter

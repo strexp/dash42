@@ -56,6 +56,7 @@ describe('normalizeDashboardConfig', () => {
           title: 'Section',
           description: 'Section description',
           icon: 'fa6-solid:server',
+          color: '#4F7CFF',
           collapsed: true,
           ipFilter: { allow: ['192.168.0.0/16'] },
           items: [
@@ -85,6 +86,7 @@ describe('normalizeDashboardConfig', () => {
       title: 'Section',
       description: 'Section description',
       icon: 'fa6-solid:server',
+      color: '#4f7cff',
       collapsed: true,
       ipFilter: { allow: ['192.168.0.0/16'] },
     })
@@ -279,6 +281,14 @@ describe('normalizeDashboardConfig', () => {
     [{ title: 'Test', theme: 'pink', sections: [] }, /theme: must be/],
     [{ title: 'Test', defaultTarget: 'clipboard', sections: [] }, /defaultTarget: must be/],
     [{ title: 'Test', icon: 'not-an-icon', sections: [] }, /icon: must be an Iconify name/],
+    [
+      { title: 'Test', sections: [{ title: 'Group', color: 'red', items: [] }] },
+      /sections\[0\]\.color: must be a hex color/,
+    ],
+    [
+      { title: 'Test', sections: [{ title: 'Group', color: '#12345', items: [] }] },
+      /sections\[0\]\.color: must be a hex color/,
+    ],
     [
       { title: 'Test', ipFilter: { allow: ['not-an-ip'] }, sections: [] },
       /ipFilter\.allow\[0\]: is not a valid IP or CIDR rule/,
