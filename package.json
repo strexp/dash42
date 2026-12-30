@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@unocss/nuxt": "^66.14.0",
+    "@unocss/nuxt": "^66.15.0",
     "@unocss/preset-wind3": "^66.14.0",
     "@unocss/reset": "^66.14.0",
     "prettier": "^3.10.3",
